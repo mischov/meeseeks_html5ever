@@ -7,7 +7,7 @@ Originally a fork of Hansihe's [html5ever_elixir](https://github.com/hansihe/htm
 
 ## Compatibility
 
-Meeseeks_Html5ever is tested with a minimum combination of Elixir 1.16.0 and Erlang/OTP 26.0 and a maximum combination of Elixir 1.18.0 and Erlang/OTP 27.0.
+Meeseeks_Html5ever is tested with a minimum combination of Elixir 1.18.0 and Erlang/OTP 27.0 and a maximum combination of Elixir 1.20.0 and Erlang/OTP 29.0.
 
 ## Installation
 
