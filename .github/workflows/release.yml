@@ -8,6 +8,12 @@ on:
     tags:
       # Or run for any pushed tag
       - "**"
+  pull_request:
+    paths:
+      # Or run, without publishing, for PRs that could affect the build
+      - ".github/workflows/release.yml"
+      - "native/**"
+      - "rust-toolchain.toml"
 
 jobs:
   precompile_nifs:
@@ -18,14 +24,14 @@ jobs:
       matrix:
         nif: ["2.16", "2.15"]
         job:
-          - { target: aarch64-apple-darwin        , os: macos-13      }
+          - { target: aarch64-apple-darwin        , os: macos-15      }
           - { target: aarch64-unknown-linux-gnu   , os: ubuntu-22.04 , use-cross: true }
           - { target: aarch64-unknown-linux-musl  , os: ubuntu-22.04 , use-cross: true }
           - { target: arm-unknown-linux-gnueabihf , os: ubuntu-22.04 , use-cross: true }
           - { target: riscv64gc-unknown-linux-gnu , os: ubuntu-22.04 , use-cross: true }
-          - { target: x86_64-apple-darwin         , os: macos-13      }
-          - { target: x86_64-pc-windows-gnu       , os: windows-2019  }
-          - { target: x86_64-pc-windows-msvc      , os: windows-2019  }
+          - { target: x86_64-apple-darwin         , os: macos-15-intel }
+          - { target: x86_64-pc-windows-gnu       , os: windows-2022  }
+          - { target: x86_64-pc-windows-msvc      , os: windows-2022  }
           - { target: x86_64-unknown-linux-gnu    , os: ubuntu-22.04  }
           - { target: x86_64-unknown-linux-musl   , os: ubuntu-22.04 , use-cross: true }
 
@@ -45,10 +51,9 @@ jobs:
           echo "PROJECT_VERSION=$(sed -n 's/^  @version "\(.*\)"/\1/p' mix.exs | head -n1)" >> $GITHUB_ENV
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: stable
-          target: ${{ matrix.job.target }}
+        run: |
+          rustup toolchain install
+          rustup target add ${{ matrix.job.target }}
 
       - name: Build the project
         id: build-crate
