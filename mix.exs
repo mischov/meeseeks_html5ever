@@ -34,7 +34,7 @@ defmodule MeeseeksHtml5ever.Mixfile do
       {:rustler, ">= 0.0.0", optional: true},
 
       # Docs
-      {:ex_doc, "~> 0.24.0", only: :docs, runtime: false}
+      {:ex_doc, "~> 0.40.0", only: :docs, runtime: false}
     ]
   end
 
@@ -43,7 +43,8 @@ defmodule MeeseeksHtml5ever.Mixfile do
       main: "MeeseeksHtml5ever",
       source_url: @source_url,
       source_ref: "v#{@version}",
-      extras: ["CHANGELOG.md"]
+      extras: ["CHANGELOG.md"],
+      skip_undefined_reference_warnings_on: ["CHANGELOG.md"]
     ]
   end
 

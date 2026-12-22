@@ -210,7 +210,7 @@ impl TreeSink for FlatDom {
         x == y
     }
 
-    fn elem_name(&self, target: &Self::Handle) -> ExpandedName {
+    fn elem_name(&self, target: &Self::Handle) -> ExpandedName<'_> {
         if let Element(ref name, ..) = self.node(*target).node {
             name.expanded()
         } else {
