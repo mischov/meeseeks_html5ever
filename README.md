@@ -11,7 +11,7 @@ Meeseeks_Html5ever is tested with a minimum combination of Elixir 1.18.0 and Erl
 
 ## Installation
 
-Ensure Rust is installed, then add Meeseeks_Html5ever to your `mix.exs`:
+Add Meeseeks_Html5ever to your `mix.exs`:
 
 ```elixir
 def deps do

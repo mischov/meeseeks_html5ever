@@ -16,6 +16,7 @@
 ### Fixes
 
   * Replace retired runners in release workflow
+  * Upgrade deprecated actions in workflows
 
 ## v0.15.0 (2025-06-01)
 

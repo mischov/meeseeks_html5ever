@@ -11,7 +11,7 @@ jobs:
     name: Check formatting
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Set up Rust
         run: rustup toolchain install
@@ -53,7 +53,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - name: Set up Rust
         run: rustup toolchain install
@@ -65,7 +65,7 @@ jobs:
           elixir-version: ${{ matrix.elixir }}
 
       - name: Retrieve cached Rust dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         id: cargo-cache
         with:
           path: ~/.cargo
@@ -74,7 +74,7 @@ jobs:
              ${{ runner.os }}-${{ matrix.otp }}-${{ matrix.elixir }}-cargo-
 
       - name: Retrieve cached Elixir dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         id: mix-cache
         with:
           path: deps
@@ -83,7 +83,7 @@ jobs:
             ${{ runner.os }}-${{ matrix.otp }}-${{ matrix.elixir }}-mix-
 
       - name: Retrieve cached Elixir build
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         id: build-cache
         with:
           path: _build
