@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v0.16.0 (2026-12-21)
+
 ### Compatibility
 
   * No longer support Elixir versions under 1.18 or Erlang/OTP versions under 27
