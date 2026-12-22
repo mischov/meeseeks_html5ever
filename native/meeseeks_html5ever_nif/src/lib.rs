@@ -171,11 +171,7 @@ fn parse_xml<'a>(env: Env<'a>, document: Binary) -> NifResult<Term<'a>> {
     parse(ParserType::XmlDocument, env, document)
 }
 
-rustler::init!(
-    "Elixir.MeeseeksHtml5ever.Native",
-    [parse_html, parse_xml],
-    load = load
-);
+rustler::init!("Elixir.MeeseeksHtml5ever.Native", load = load);
 
 fn load(_env: Env, _load_info: Term) -> bool {
     true

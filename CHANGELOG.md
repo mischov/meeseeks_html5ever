@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Compatibility
+
+  * No longer support Elixir versions under 1.18 or Erlang/OTP versions under 27
+  * Support Elixir 1.18, 1.19 and 1.20 as well as Erlang/OTP 27, 28 and 29
+  * Support `rustler_precompiled` v0.9 and v0.10 as well as v0.8
+  * Require Rust 1.91 or later when forcing compilation
+
+### Enhancements
+
+  * Update to Rustler `v0.38`
+
+### Fixes
+
+  * Replace retired runners in release workflow
+
 ## v0.15.0 (2025-06-01)
 
 ### Compatibility
