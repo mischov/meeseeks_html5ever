@@ -16,7 +16,7 @@ Add Meeseeks_Html5ever to your `mix.exs`:
 ```elixir
 def deps do
   [
-    {:meeseeks_html5ever, "~> 0.15.0"}
+    {:meeseeks_html5ever, "~> 0.16.0"}
   ]
 end
 ```
@@ -40,7 +40,7 @@ If you want to force compilation you will need to have the Rust compiler [instal
 ```elixir
 def deps do
   [
-    {:meeseeks_html5ever, "~> 0.15.0"},
+    {:meeseeks_html5ever, "~> 0.16.0"},
     {:rustler, ">= 0.0.0", optional: true}
   ]
 end
